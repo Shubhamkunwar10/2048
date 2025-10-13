@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+# 2048 Game
+This repository contains a React implementation of the popular puzzle game 2048. The game challenges players to combine numbered tiles on a grid to reach the 2048 tile through strategic moves.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## About the Game
+2048 is a sliding block puzzle game where players combine tiles with the same numbers by moving them in four directions (up, down, left, right). When two tiles with the same number touch, they merge into one tile with double the value. The objective is to create a tile with the number 2048.
 
-Currently, two official plugins are available:
+## Technology Stack
+This project is built using:
+- **React** – For building the UI
+- **TypeScript** – For type safety
+- **Vite** – For fast development and bundling
+- **TailwindCSS** – For styling
+- **i18next** – For language support (optional)
+- ESLint – For maintaining code quality
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Getting Started
 
-## React Compiler
+### Prerequisites
+Make sure you have the following installed:
+- [Node.js](https://nodejs.org/) (v20+ recommended)
+- npm (comes with Node.js) or Yarn
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Installation
+1. Clone the repository:
+```bash
+git clone https://github.com/Shubhamkunwar10/2048
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+cd 2048-game
+```
+2. Install dependencies:
+```bash
+npm install
+# or
+yarn
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Running the Development Server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Start the Vite development server with hot reload:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
+# or
+yarn dev
+```
+
+Open your browser at http://localhost:5173 (Vite will show the correct port). Changes in code will automatically reload the game.
+
+## Building for Production
+To build the project for production:
+
+```bash
+npm run build
+# or
+yarn build
+
+```
+The optimized files will be in the dist folder.
+
+### Previewing the Production Build
+
+You can preview the production build locally:
+
+```bash
+npm run preview
+# or
+yarn preview
+```
+
+### Linting
+
+Run ESLint to check for code issues:
+```bash
+npm run lint
+# or
+yarn lint
 ```

@@ -11,10 +11,7 @@ const GameBoard: React.FC<GameBoardProps> = ({ board }) => {
       <div 
         className="
           grid grid-cols-4 gap-3 
-          bg-amber-300/80 dark:bg-amber-800/60
-          p-4 rounded-2xl 
-          shadow-xl
-          w-[340px] h-[340px]
+          w-[300px] h-[300px]
         "
         style={{
           gridTemplateRows: 'repeat(4, minmax(0, 1fr))',

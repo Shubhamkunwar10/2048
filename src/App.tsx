@@ -1,10 +1,11 @@
-import './App.css'
+import Header from './layout/Header'
 import HomePage from './pages/HomePage'
 
 function App() {
 
   return (
     <>
+    <Header/>
     <HomePage/>
     </>
   )

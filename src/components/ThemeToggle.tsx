@@ -8,7 +8,7 @@ const ThemeToggle: React.FC = () => {
   return (
     <button
       onClick={toggleTheme}
-      className="fixed top-4 right-4 p-3 bg-amber-200 dark:bg-amber-800 rounded-full shadow-md hover:scale-105 transition-transform"
+      className="p-2 bg-amber-200 dark:bg-amber-800 rounded-full shadow-md hover:scale-105 transition-transform"
       title="Toggle theme"
     >
       {theme === "light" ? (

@@ -3,8 +3,7 @@ import { useTranslation } from "react-i18next";
 import GameBoard from "../components/GameBoard";
 import { useGameLogic } from "../hooks/useGameLogic";
 
-// Init Homepage component
-// It sets up a warm, inviting background and centers the main title.
+// Homepage component
 const HomePage = () => {
   const { board, move, initBoard, score, highScore, isEmptyBoard } =
     useGameLogic();
@@ -12,7 +11,12 @@ const HomePage = () => {
   const { t } = useTranslation();
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+      if (isEmptyBoard) {
+        // If the board is empty, start a new game
+        initBoard();
+      } else {
+        // Otherwise, perform the move
         const dir = e.key.replace("Arrow", "").toLowerCase() as
           | "up"
           | "down"
@@ -20,7 +24,8 @@ const HomePage = () => {
           | "right";
         move(dir);
       }
-    };
+    }
+  };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [board, move]);

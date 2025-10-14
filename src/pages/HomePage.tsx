@@ -1,11 +1,28 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import GameBoard from "../components/GameBoard";
+import { useGameLogic } from "../hooks/useGameLogic";
 
 // Init Homepage component
 // It sets up a warm, inviting background and centers the main title.
 const HomePage = () => {
+  const { board, move, initBoard } = useGameLogic();
+
   const { t } = useTranslation();
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+        const dir = e.key.replace("Arrow", "").toLowerCase() as
+          | "up"
+          | "down"
+          | "left"
+          | "right";
+        move(dir);
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [board]);
 
   return (
     // Use min-h-screen, flex, and centering utilities to make it full-page and responsive
@@ -21,7 +38,17 @@ const HomePage = () => {
           <p className="text-lg text-amber-800 dark:text-amber-200 font-semibold">
             {t("gameBoardPlaceholder")}
           </p>
-        <GameBoard board={[[0,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]}/>
+          {board.length === 0 ||
+          board.every((row) => row.every((cell) => cell === 0)) ? (
+            <button
+              className="px-6 py-2 bg-amber-500 dark:bg-amber-700 text-white rounded-lg hover:bg-amber-600 dark:hover:bg-amber-800"
+              onClick={initBoard}
+            >
+              {t("startGame")}
+            </button>
+          ) : (
+            <GameBoard board={board} />
+          )}
         </div>
 
         <p className="mt-8 text-sm text-gray-500 dark:text-gray-400 font-medium">

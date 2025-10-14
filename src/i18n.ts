@@ -7,6 +7,7 @@ const resources = {
     translation: {
       selectLanguage: "Select Language",
       title: "2048 Game",
+      startGame: "Start Game",
       restart: "Restart",
       gameBoardPlaceholder: "Game board initialization area...",
       gridInfo: "(The grid and tile logic will be implemented here.)",
@@ -17,6 +18,7 @@ const resources = {
     translation: {
       selectLanguage: "भाषा चुनें",
       title: "2048 खेल",
+      startGame: "खेल शुरू करें",
       restart: "पुनः आरंभ",
       gameBoardPlaceholder: "खेल बोर्ड आरंभ क्षेत्र...",
       gridInfo: "(ग्रिड और टाइल लॉजिक यहां लागू किया जाएगा।)",
@@ -27,6 +29,7 @@ const resources = {
     translation: {
       selectLanguage: "Seleccionar idioma",
       title: "Juego 2048",
+      startGame: "Iniciar Juego",
       restart: "Reiniciar",
       gameBoardPlaceholder: "Área de inicialización del tablero de juego...",
       gridInfo:

@@ -5,27 +5,27 @@ import { useGameLogic } from "../hooks/useGameLogic";
 
 // Homepage component
 const HomePage = () => {
-  const { board, move, initBoard, score, highScore, isEmptyBoard } =
+  const { board, move, initBoard, score, highScore, isEmptyBoard, gameOver } =
     useGameLogic();
 
   const { t } = useTranslation();
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
-      if (isEmptyBoard) {
-        // If the board is empty, start a new game
-        initBoard();
-      } else {
-        // Otherwise, perform the move
-        const dir = e.key.replace("Arrow", "").toLowerCase() as
-          | "up"
-          | "down"
-          | "left"
-          | "right";
-        move(dir);
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+        if (isEmptyBoard) {
+          // If the board is empty, start a new game
+          initBoard();
+        } else {
+          // Otherwise, perform the move
+          const dir = e.key.replace("Arrow", "").toLowerCase() as
+            | "up"
+            | "down"
+            | "left"
+            | "right";
+          move(dir);
+        }
       }
-    }
-  };
+    };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [board, move]);
@@ -69,18 +69,32 @@ const HomePage = () => {
 
         {/* Placeholder for where the actual game board will be rendered */}
         <div className="mt-8 w-full mx-auto p-4 bg-amber-200/70 dark:bg-amber-800/70 border-4 border-amber-300 dark:border-amber-700 rounded-xl shadow-2xl shadow-amber-300/50 dark:shadow-amber-900/50 ">
-          <p className="text-lg text-amber-800 dark:text-amber-200 font-semibold">
-            {t("gameBoardPlaceholder")}
-          </p>
-          {isEmptyBoard ? (
+          {!isEmptyBoard && <GameBoard board={board} />}
+          {isEmptyBoard && (
             <button
               className="px-6 py-2 bg-amber-500 dark:bg-amber-700 text-white rounded-lg hover:bg-amber-600 dark:hover:bg-amber-800"
               onClick={initBoard}
             >
               {t("startGame")}
             </button>
-          ) : (
-            <GameBoard board={board} />
+          )}
+
+          {/* Game Over Overlay */}
+          {gameOver && (
+            <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center rounded-xl z-20">
+              <p className="text-4xl font-bold text-white mb-4">
+                {t("gameOver")}
+              </p>
+              <p className="text-xl text-white mb-6">
+                {t("yourScore")}: {score}
+              </p>
+              <button
+                className="px-6 py-3 bg-amber-500 dark:bg-amber-700 text-white rounded-lg hover:bg-amber-600 dark:hover:bg-amber-800"
+                onClick={initBoard}
+              >
+                {t("restart")}
+              </button>
+            </div>
           )}
         </div>
 

@@ -106,7 +106,7 @@ export const useGameLogic = () => {
   // generic move using rotations to map direction -> left
 const move = useCallback(
   (direction: Direction) => {
-    if (gameOver) return;
+    if (gameOver || won) return;
 
     let working = cloneBoard(board);
     if (direction === "up") working = rotateLeft(working);
@@ -152,10 +152,11 @@ const move = useCallback(
     // check win
     if (!won && restored.some((row) => row.some((v) => v >= WIN_TILE))) {
       setWon(true);
+      setGameOver(true)
     }
 
     // Always check game over
-    if (!checkHasMoves(restored)) setGameOver(true);
+    if (!won && !checkHasMoves(restored)) setGameOver(true);
   },
   [board, gameOver, highScore, won]
 );
